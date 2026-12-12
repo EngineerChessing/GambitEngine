@@ -1,53 +1,24 @@
 
-name: Build GambitEngine APK
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-on:
-  workflow_dispatch:
-  push:
-    branches:
-      - main
-      - master
+    <application
+        android:allowBackup="false"
+        android:label="GambitEngine"
+        android:theme="@android:style/Theme.Material.Light.NoActionBar"
+        android:supportsRtl="true">
 
-permissions:
-  contents: read
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
 
-jobs:
-  build:
-    runs-on: ubuntu-latest
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
 
-    steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v4
+        </activity>
 
-      - name: Setup Java
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
+    </application>
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-        with:
-          accept-android-sdk-licenses: true
-          packages: platform-tools
-
-      - name: Install Android SDK Packages
-        run: |
-          sdkmanager --install "platforms;android-35"
-          sdkmanager --install "build-tools;35.0.0"
-
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.7'
-
-      - name: Build GambitEngine
-        run: gradle --no-daemon :app:assembleDebug
-
-      - name: Upload GambitEngine APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: GambitEngine-APK
-          path: app/build/outputs/apk/debug/app-debug.apk
-          if-no-files-found: error
-          
+</manifest>
