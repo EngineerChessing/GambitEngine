@@ -1,4 +1,3 @@
-
 package com.gambitengine.app
 
 import android.app.Activity
